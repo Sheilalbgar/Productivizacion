@@ -3,7 +3,9 @@
 API REST en **Flask** que usa un modelo de Machine Learning para predecir el **riesgo de que un disco duro de un centro de datos falle en los próximos 30 días**. La API devuelve una puntuación de riesgo (0 a 1) y una decisión de semáforo: `Sustituir`, `Vigilar` u `OK`.
 
 - **URL pública (Render):** <https://uptime-guard-api.onrender.com> · prueba rápida: [`/health`](https://uptime-guard-api.onrender.com/health) · [`/predict/Seagate/192/10616`](https://uptime-guard-api.onrender.com/predict/Seagate/192/10616)
-- **Modelo:** Random Forest (scikit-learn) entrenado con datos SMART públicos de [Backblaze Drive Stats](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data). No contiene datos personales. Detalles en [`model/README.md`](model/README.md).
+[![tests](https://github.com/Sheilalbgar/Productivizacion/actions/workflows/tests.yml/badge.svg)](https://github.com/Sheilalbgar/Productivizacion/actions/workflows/tests.yml)
+
+- **Modelo:** Random Forest (scikit-learn) entrenado con datos SMART públicos de [Backblaze Drive Stats](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data). No contiene datos personales. Detalles en [`model/README.md`](model/README.md); datos exactos y cómo volver a entrenar en [`model/DATOS.md`](model/DATOS.md).
 
 ## Equipo
 
@@ -41,11 +43,13 @@ git clone https://github.com/jaimeMatea/Productivizacion.git
 cd Productivizacion
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # producción + pytest
 python -m pytest                   # 40 pruebas
 python app.py                      # http://127.0.0.1:5000
 python scripts/probar_api.py       # en otra terminal: prueba todas las rutas
 ```
+
+`requirements.txt` tiene solo lo que necesita la API en producción (es lo que instala Render) y `requirements-dev.txt` añade pytest para las pruebas.
 
 La guía completa, paso a paso, desde instalar Python hasta desplegar en Render está en [`docs/GUIA_PASO_A_PASO.md`](docs/GUIA_PASO_A_PASO.md).
 
@@ -63,6 +67,10 @@ API_URL=https://uptime-guard-api.onrender.com streamlit run frontend/app_streaml
 
 Desplegada en **Render** (Web Service, plan Free, Frankfurt) desde este repositorio público, rama `main`. Build: `pip install -r requirements.txt` · Start: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120` · Health check: `/health`. Después de fusionar un PR en `main`, la versión nueva se publica con **Manual Deploy → Deploy latest commit**.
 
+## Pruebas automáticas (CI)
+
+Cada pull request a `main` ejecuta las 40 pruebas con GitHub Actions ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)). La rama `main` está protegida: solo se cambia con pull request y si las pruebas pasan.
+
 ## Documentación
 
 | Documento | Contenido |
@@ -72,6 +80,7 @@ Desplegada en **Render** (Web Service, plan Free, Frankfurt) desde este reposito
 | [`docs/DOCUMENTACION_TECNICA.md`](docs/DOCUMENTACION_TECNICA.md) | Resumen técnico: arquitectura, modelo, endpoints, errores y despliegue |
 | [`docs/GIT.md`](docs/GIT.md) | Cómo hemos trabajado con Git y GitHub: ramas, commits y pull requests |
 | [`model/README.md`](model/README.md) | El modelo: datos, variables, umbrales y resultados |
+| [`model/DATOS.md`](model/DATOS.md) | Datos exactos del entrenamiento y cómo volver a entrenar el modelo |
 
 ## Estructura
 
@@ -80,6 +89,7 @@ Productivizacion/
 ├── app.py                  API Flask (rutas y manejo de errores)
 ├── model/
 │   ├── final_model.pkl     modelo entrenado (Random Forest en un Pipeline de scikit-learn)
+│   ├── entrenar_modelo.py  vuelve a entrenar el modelo desde train.csv
 │   ├── predecir.py         carga el modelo al arrancar y valida/completa los datos
 │   ├── config_modelo.json  variables y umbrales del semáforo
 │   ├── valores_tipicos.json
@@ -88,7 +98,9 @@ Productivizacion/
 ├── scripts/probar_api.py   prueba todas las rutas contra una URL (local o Render)
 ├── frontend/               interfaz en Streamlit que llama a la API (con su propio requirements.txt)
 ├── docs/                   documentación del proyecto
-├── requirements.txt        dependencias con versión exacta
+├── requirements.txt        dependencias de producción con versión exacta
+├── requirements-dev.txt    lo anterior + pytest
+├── .github/workflows/      pruebas automáticas en cada pull request
 ├── .python-version         versión de Python para Render (3.14)
 └── render.yaml             configuración del servicio en Render
 ```

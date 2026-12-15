@@ -33,7 +33,7 @@
 | scikit-learn | 1.9.1 (la misma con la que se entrenó y guardó el modelo) |
 | pandas / numpy | 3.0.5 / 2.5.3 |
 | gunicorn | 27.0.1 (servidor WSGI en producción) |
-| pytest | 9.2.0 |
+| pytest | 9.2.0 (solo en `requirements-dev.txt`) |
 
 ## 4. Modelo
 
@@ -81,7 +81,7 @@ La validación está en `model/predecir.py` (`completar()` y `comprobar_coherenc
 - `tests/test_modelo.py` (21): predicción con y sin datos, lotes, valores no válidos, discos imposibles, relleno coherente, valores no finitos y umbrales del semáforo.
 - `tests/test_app.py` (19): las cuatro formas de predecir, `/` y `/health`, errores 400/404/405/500 en JSON, alias y nombres completos en la query y lotes por POST.
 
-Además, `scripts/probar_api.py <URL>` prueba las rutas contra la API desplegada.
+Además, `scripts/probar_api.py <URL>` prueba las rutas contra la API desplegada. GitHub Actions ejecuta todas las pruebas en cada pull request a `main` (`.github/workflows/tests.yml`).
 
 ## 8. Despliegue
 
