@@ -204,13 +204,13 @@ Con el entorno **activado**:
    python -m pip install --upgrade pip
    ```
 
-2. Instalar todas las librerías con las versiones exactas de `requirements.txt`:
+2. Instalar todas las librerías con las versiones exactas:
 
    ```bash
-   pip install -r requirements.txt
+   pip install -r requirements-dev.txt
    ```
 
-   Se instalan, entre otras: **Flask** (la API), **scikit-learn, pandas y numpy** (el modelo), **gunicorn** (el servidor de producción que usa Render) y **pytest** (las pruebas). Tarda uno o dos minutos.
+   `requirements-dev.txt` instala lo de `requirements.txt` (**Flask**, **scikit-learn, pandas y numpy**, **gunicorn**) y además **pytest** para las pruebas. Render instala solo `requirements.txt`, porque en producción no hacen falta las pruebas. Tarda uno o dos minutos.
 
 3. Comprobar que la versión de scikit-learn es la correcta:
 
@@ -227,7 +227,7 @@ Con el entorno virtual activado y todo instalado, se "congelan" las versiones ex
 pip freeze > requirements.txt
 ```
 
-Si alguien añade una librería nueva al proyecto (`pip install <librería>`), tiene que volver a ejecutar `pip freeze > requirements.txt` y subir el archivo, porque Render instala **solo** lo que aparece en ese archivo.
+Si alguien añade una librería nueva que necesita la API, tiene que añadirla con su versión exacta a `requirements.txt` y subir el archivo, porque Render instala **solo** lo que aparece en ese archivo. Las herramientas que solo se usan para desarrollar (como pytest) van en `requirements-dev.txt`.
 
 ## 8. Comprobar el modelo y ejecutar los tests
 
