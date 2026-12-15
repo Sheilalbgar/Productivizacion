@@ -2,7 +2,7 @@
 
 Este documento explica en detalle cómo ha trabajado el equipo con Git y GitHub en el proyecto: cómo se creó y configuró el repositorio, qué ramas se usaron y para qué, cada commit, cada *pull request* y los comandos que hay detrás de cada paso. Todos los datos (hashes, fechas, autores y mensajes) salen del historial real del repositorio <https://github.com/jaimeMatea/Productivizacion>.
 
-> Los recuadros **[Captura]** indican dónde añadir una captura de pantalla de GitHub como evidencia.
+> Las líneas **Evidencia** enlazan a la página de GitHub donde se puede comprobar cada paso.
 
 **Índice**
 
@@ -67,7 +67,7 @@ Grafo real del historial (`git log --graph --oneline --all`):
 * a238194 Initial commit                                    (Jaime, web)
 ```
 
-> **[Captura]** GitHub → pestaña **Insights → Network**: el mismo grafo dibujado por GitHub.
+> **Evidencia:** el mismo grafo dibujado por GitHub en [Insights → Network](https://github.com/jaimeMatea/Productivizacion/network).
 
 ## 2. Equipo y reparto del trabajo
 
@@ -98,7 +98,7 @@ Para que el resto del equipo pudiera crear ramas y fusionar pull requests en el 
 1. **Settings → Collaborators → Add people** → escribir el usuario de GitHub de cada integrante.
 2. Cada integrante acepta la invitación desde el correo o desde <https://github.com/notifications>.
 
-> **[Captura]** Settings → Collaborators con los integrantes.
+> **Evidencia:** los integrantes que han aportado commits aparecen en [Insights → Contributors](https://github.com/jaimeMatea/Productivizacion/graphs/contributors).
 
 ### 3.3 Clonar el repositorio
 
@@ -200,7 +200,7 @@ Después abrió en GitHub el **PR #1 "Modelo Uptime Guard listo para la API"** (
 
 > El archivo `final_model.pkl` pesa 9,2 MB. GitHub admite archivos de hasta 100 MB sin Git LFS, así que se pudo subir normalmente. Es imprescindible que esté en el repositorio, porque Render lo necesita para arrancar la API.
 
-> **[Captura]** PR #1: pestaña *Files changed*.
+> **Evidencia:** [PR #1 → Files changed](https://github.com/jaimeMatea/Productivizacion/pull/1/files).
 
 ### 5.3 Miércoles 2/12 · Jaime ajusta el formato (`89f9e6b`, directo a `main`)
 
@@ -243,7 +243,7 @@ En GitHub apareció el aviso *"feature/api-flask had recent pushes — Compare &
 
 Como `main` había avanzado mientras tanto (el commit `89f9e6b` de Jaime), el *merge commit* une las dos líneas. No hubo conflictos porque se habían tocado archivos distintos.
 
-> **[Captura]** PR #2: cabecera con `Patricio-M-Artaza:feature/api-flask → jaimeMatea:main`, que muestra que viene de un fork.
+> **Evidencia:** [PR #2](https://github.com/jaimeMatea/Productivizacion/pull/2): la cabecera `Patricio-M-Artaza:feature/api-flask → jaimeMatea:main` muestra que viene de un fork.
 
 ### 5.5 Jueves 3/12 · Rutas por query y POST (`b6e49da`, directo a `main`)
 
@@ -268,7 +268,7 @@ El commit `87f7458` (03/12 22:03) añade la función `comprobar_coherencia()` (+
 
 Abrió el **PR #3 "La API rechaza discos con datos imposibles"**. **Lo revisó y fusionó Jaime**, el 04/12 a las 11:55 (`21670b3`).
 
-> **[Captura]** PR #3: conversación y botón *Merge pull request*.
+> **Evidencia:** [PR #3](https://github.com/jaimeMatea/Productivizacion/pull/3): conversación y fusión.
 
 ### 5.7 Viernes 4/12 · `CODEOWNERS` (`287e3a6`, desde la web)
 
@@ -381,7 +381,7 @@ git push -u origin feature/despliegue-docs
 
 Después, en GitHub: **Compare & pull request** → título *"Despliegue en Render y documentación"*. En la descripción, la lista de cambios de la tabla anterior. Como hay `CODEOWNERS`, GitHub asigna a @jaimeMatea como revisor. Él lo revisa en *Files changed*, comenta o aprueba (*Review changes → Approve*), y se fusiona con **Merge pull request**. Una vez fusionado, Alejandra publica la versión nueva en Render con **Manual Deploy → Deploy latest commit** (apartado 9).
 
-> **[Captura]** PR #7: lista de commits, revisor asignado por CODEOWNERS y aprobación.
+> **Evidencia:** [PR #7 → Commits](https://github.com/jaimeMatea/Productivizacion/pull/7/commits) y revisor asignado por CODEOWNERS.
 
 ## 6. Pull requests
 
@@ -397,7 +397,7 @@ Después, en GitHub: **Compare & pull request** → título *"Despliegue en Rend
 
 Todos se integraron con **merge commit**: GitHub crea un commit `Merge pull request #N from ...` con dos padres, el último commit de `main` y el último de la rama. Así el historial conserva qué commits llegaron en cada PR.
 
-> **[Captura]** Pestaña **Pull requests → Closed** con los PR fusionados.
+> **Evidencia:** [Pull requests → Closed](https://github.com/jaimeMatea/Productivizacion/pulls?q=is%3Apr+is%3Aclosed) con los PR fusionados.
 
 ### Ciclo de vida de un pull request
 
@@ -498,7 +498,7 @@ rama de trabajo ──PR──► main ──(Manual Deploy → Deploy latest co
 - En Render, en **Events**, cada despliegue muestra el commit de `main` que se ha publicado (hash y mensaje). Así se puede saber qué versión del código está en la URL pública.
 - Si el servicio lo creara el propietario del repositorio conectando su GitHub (o con el Blueprint de `render.yaml`, que tiene `autoDeployTrigger: commit`), cada merge en `main` se desplegaría solo.
 
-> **[Captura]** Render → Events: despliegue manual con el merge del PR #7.
+> **Evidencia:** la API desplegada responde en <https://uptime-guard-api.onrender.com/health> (el historial de despliegues, Render → Events, solo lo ve la cuenta del servicio).
 
 ## 10. Qué mejoraríamos
 
