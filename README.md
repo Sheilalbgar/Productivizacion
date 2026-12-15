@@ -3,7 +3,7 @@
 API REST en **Flask** que usa un modelo de Machine Learning para predecir el **riesgo de que un disco duro de un centro de datos falle en los próximos 30 días**. La API devuelve una puntuación de riesgo (0 a 1) y una decisión de semáforo: `Sustituir`, `Vigilar` u `OK`.
 
 - **URL pública (Render):** <https://uptime-guard-api.onrender.com> · prueba rápida: [`/health`](https://uptime-guard-api.onrender.com/health) · [`/predict/Seagate/192/10616`](https://uptime-guard-api.onrender.com/predict/Seagate/192/10616)
-[![tests](https://github.com/Sheilalbgar/Productivizacion/actions/workflows/tests.yml/badge.svg)](https://github.com/Sheilalbgar/Productivizacion/actions/workflows/tests.yml)
+[![tests](https://github.com/Sheilalbgar/uptime-guard-api/actions/workflows/tests.yml/badge.svg)](https://github.com/Sheilalbgar/uptime-guard-api/actions/workflows/tests.yml)
 
 - **Modelo:** Random Forest (scikit-learn) entrenado con datos SMART públicos de [Backblaze Drive Stats](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data). No contiene datos personales. Detalles en [`model/README.md`](model/README.md); datos exactos y cómo volver a entrenar en [`model/DATOS.md`](model/DATOS.md).
 
@@ -39,8 +39,8 @@ Las variables que no se envían se rellenan con su valor típico. Los datos no v
 Requiere **Python 3.14**, la misma versión que usa Render (el modelo se guardó con scikit-learn 1.9.1, fijada en `requirements.txt`).
 
 ```bash
-git clone https://github.com/jaimeMatea/Productivizacion.git
-cd Productivizacion
+git clone https://github.com/Sheilalbgar/uptime-guard-api.git
+cd uptime-guard-api
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt   # producción + pytest
@@ -85,7 +85,7 @@ Cada pull request a `main` ejecuta las 40 pruebas con GitHub Actions ([`.github/
 ## Estructura
 
 ```
-Productivizacion/
+uptime-guard-api/
 ├── app.py                  API Flask (rutas y manejo de errores)
 ├── model/
 │   ├── final_model.pkl     modelo entrenado (Random Forest en un Pipeline de scikit-learn)
