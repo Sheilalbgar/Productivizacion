@@ -85,6 +85,10 @@ Cada pull request a `main` ejecuta las 40 pruebas con GitHub Actions ([`.github/
 ## Estructura
 
 ```
+## In short (English)
+
+Team project: a Flask REST API that serves the Uptime Guard model (a Random Forest that predicts whether a hard drive will fail within the next 30 days) and returns a risk score and a traffic-light decision: Replace, Watch or OK. It is deployed on Render. My part was the model package (`model/`): the prediction functions, input validation that rejects impossible drives with a clear 400 error, and their pytest tests. In this fork I also added the training script with the exact data reference, separate production and development requirements, GitHub Actions running the 40 tests on every pull request, and branch protection on main.
+
 uptime-guard-api/
 ├── app.py                  API Flask (rutas y manejo de errores)
 ├── model/
